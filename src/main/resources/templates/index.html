@@ -5,528 +5,488 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        .dashboard-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
+        .dashboard-wrapper {
+            padding: 2.5rem 0;
         }
 
-        .dashboard-header {
-            text-align: center;
+        .page-header {
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-title i {
+            color: var(--primary);
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: 1.1rem;
+        }
+
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
             margin-bottom: 3rem;
         }
 
-        .dashboard-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-        }
-
-        .dashboard-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .nav-tabs {
-            border: none;
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .nav-tabs .nav-link {
-            border: none;
-            padding: 1rem 2rem;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-tabs .nav-link i {
-            font-size: 1.2rem;
-        }
-
-        .nav-tabs .nav-link:hover {
-            background-color: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        .nav-tabs .nav-link.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 6px rgba(74, 144, 226, 0.2);
-        }
-
-        .tab-content {
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
             padding: 2rem;
-            min-height: 500px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
 
-        .search-container {
-            background-color: var(--secondary-color);
-            border-radius: 10px;
-            padding: 1.5rem;
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-icon.primary {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .stat-icon.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .stat-icon.danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .stat-value-unit {
+            font-size: 1rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
             margin-bottom: 2rem;
         }
 
-        .search-form {
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .section-action {
             display: flex;
             gap: 1rem;
         }
 
-        .search-input {
-            flex: 1;
-            border: 2px solid #e9ecef;
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+        .section-body {
+            padding: 0;
         }
 
-        .search-input:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
-            outline: none;
+        .table-wrapper {
+            overflow-x: auto;
         }
 
-        .search-button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .search-button:hover {
-            background-color: #357abd;
-            transform: translateY(-1px);
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .content-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
+        .table {
             margin: 0;
         }
 
-        .add-button {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 0.75rem 1.5rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .add-button:hover {
-            background-color: #27ae60;
-            transform: translateY(-1px);
-        }
-
+        /* Empty State */
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
-            color: var(--text-secondary);
         }
 
-        .empty-state i {
+        .empty-state-icon {
             font-size: 4rem;
-            margin-bottom: 1.5rem;
-            color: var(--secondary-color);
-        }
-
-        .empty-state h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
+            color: var(--gray-300);
             margin-bottom: 1rem;
-            color: var(--text-primary);
         }
 
-        .empty-state p {
-            font-size: 1.1rem;
+        .empty-state-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state-description {
+            color: var(--gray-500);
             margin-bottom: 2rem;
-            max-width: 400px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 1rem;
         }
 
-        .data-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            margin-top: 1rem;
+        /* Breakdown Grid */
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
         }
 
-        .data-table th {
-            background-color: var(--secondary-color);
-            color: var(--text-primary);
+        .breakdown-item {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .breakdown-label {
+            color: var(--gray-600);
             font-weight: 600;
-            padding: 1rem;
-            text-align: left;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
         }
 
-        .data-table td {
-            padding: 1rem;
-            border-bottom: 1px solid var(--secondary-color);
-        }
-
-        .data-table tr:hover {
-            background-color: var(--secondary-color);
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .btn-action {
-            padding: 0.5rem;
-            border-radius: 6px;
-            color: white;
-            transition: all 0.3s ease;
-        }
-
-        .btn-edit {
-            background-color: var(--primary-color);
-        }
-
-        .btn-delete {
-            background-color: var(--danger-color);
-        }
-
-        .btn-action:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .badge {
-            padding: 0.5em 1em;
-            border-radius: 20px;
-            font-weight: 500;
-        }
-
-        .badge-warning {
-            background-color: var(--warning-color);
-            color: #856404;
-        }
-
-        .badge-success {
-            background-color: var(--accent-color);
-            color: white;
-        }
-
-        .badge-danger {
-            background-color: var(--danger-color);
-            color: white;
+        .breakdown-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
         }
 
         @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 1rem;
+            .page-title {
+                font-size: 1.75rem;
             }
 
-            .nav-tabs {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-header {
                 flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
             }
 
-            .nav-tabs .nav-link {
+            .section-action {
                 width: 100%;
             }
 
-            .search-form {
-                flex-direction: column;
-            }
-
-            .search-button {
-                width: 100%;
-                justify-content: center;
+            .breakdown-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
 </head>
 <body>
     <div layout:fragment="content">
-        <div class="dashboard-container">
-            <div class="dashboard-header">
-                <h1 class="dashboard-title">Possession Manager</h1>
-                <p class="dashboard-subtitle">Manage your possessions, track duplicates, and set reminders all in one place</p>
+        <div class="container dashboard-wrapper">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-chart-line"></i>Dashboard
+                </h1>
+                <p class="page-subtitle">Get a complete overview of your inventory at a glance</p>
             </div>
 
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="possessions-tab" data-bs-toggle="tab" data-bs-target="#possessions" type="button" role="tab">
-                        <i class="fas fa-box"></i> Possessions
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="duplicates-tab" data-bs-toggle="tab" data-bs-target="#duplicates" type="button" role="tab">
-                        <i class="fas fa-copy"></i> Duplicates
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="reminders-tab" data-bs-toggle="tab" data-bs-target="#reminders" type="button" role="tab">
-                        <i class="fas fa-bell"></i> Reminders
-                    </button>
-                </li>
-            </ul>
-
-            <div class="tab-content" id="myTabContent">
-                <!-- Possessions Tab -->
-                <div class="tab-pane fade show active" id="possessions" role="tabpanel">
-                    <div class="search-container">
-                        <form action="/possessions/search" method="get" class="search-form">
-                            <input type="text" name="searchTerm" class="search-input" placeholder="Search by name, description, or category...">
-                            <button type="submit" class="search-button">
-                                <i class="fas fa-search"></i> Search
-                            </button>
-                        </form>
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <!-- Total Items -->
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-cube"></i>
                     </div>
-
-                    <div class="content-header">
-                        <h2 class="content-title">Your Possessions</h2>
-                        <a href="/possessions/new" class="add-button">
-                            <i class="fas fa-plus"></i> Add New Possession
-                        </a>
-                    </div>
-
-                    <div th:if="${possessions.empty}" class="empty-state">
-                        <i class="fas fa-box-open"></i>
-                        <h3>No Possessions Found</h3>
-                        <p>Start by adding your first possession to the inventory.</p>
-                        <a href="/possessions/new" class="add-button">
-                            <i class="fas fa-plus"></i> Add New Possession
-                        </a>
-                    </div>
-
-                    <div th:unless="${possessions.empty}" class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Category</th>
-                                    <th>Location</th>
-                                    <th>Value</th>
-                                    <th>Purchase Date</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr th:each="possession : ${possessions}">
-                                    <td>
-                                        <strong th:text="${possession.name}"></strong>
-                                        <div th:if="${possession.serialNumber}" class="small text-muted">
-                                            <i class="fas fa-barcode"></i> <span th:text="${possession.serialNumber}"></span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span th:if="${possession.category}" class="badge bg-info" th:text="${possession.category}"></span>
-                                        <span th:unless="${possession.category}" class="text-muted">-</span>
-                                    </td>
-                                    <td>
-                                        <span th:if="${possession.location}" th:text="${possession.location}"></span>
-                                        <span th:unless="${possession.location}" class="text-muted">-</span>
-                                    </td>
-                                    <td>
-                                        <span th:if="${possession.value}" th:text="${'$' + #numbers.formatDecimal(possession.value, 1, 2)}"></span>
-                                        <span th:unless="${possession.value}" class="text-muted">-</span>
-                                    </td>
-                                    <td>
-                                        <span th:if="${possession.purchaseDate}" th:text="${#temporals.format(possession.purchaseDate, 'dd-MM-yyyy')}"></span>
-                                        <span th:unless="${possession.purchaseDate}" class="text-muted">-</span>
-                                    </td>
-                                    <td class="action-buttons">
-                                        <a th:href="@{/possessions/{id}/edit(id=${possession.id})}" class="btn-action btn-edit" title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a th:href="@{/possessions/{id}/delete(id=${possession.id})}" 
-                                           class="btn-action btn-delete"
-                                           onclick="return confirm('Are you sure you want to delete this possession?')"
-                                           title="Delete">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <p class="stat-value" th:text="${stats.totalPossessions}">0</p>
+                    <p class="stat-label">Total Items</p>
                 </div>
 
-                <!-- Duplicates Tab -->
-                <div class="tab-pane fade" id="duplicates" role="tabpanel">
-                    <div class="content-header">
-                        <h2 class="content-title">Duplicate Possessions</h2>
-                        <a href="/possessions/duplicates" class="add-button">
-                            <i class="fas fa-sync"></i> Refresh
-                        </a>
+                <!-- Total Value -->
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-dollar-sign"></i>
                     </div>
+                    <p class="stat-value">
+                        <span th:text="'$' + ${#numbers.formatDecimal(stats.totalValue, 1, 2)}">$0.00</span>
+                    </p>
+                    <p class="stat-label">Total Value</p>
+                </div>
 
-                    <div th:if="${duplicateGroups.empty}" class="empty-state">
-                        <i class="fas fa-check-circle"></i>
-                        <h3>No Duplicates Found</h3>
-                        <p>Great job! Your possessions are well-organized with no duplicates.</p>
+                <!-- Categories -->
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-tag"></i>
                     </div>
+                    <p class="stat-value" th:text="${stats.totalCategories}">0</p>
+                    <p class="stat-label">Categories</p>
+                </div>
 
-                    <div th:unless="${duplicateGroups.empty}">
-                        <div th:each="group : ${duplicateGroups}" class="duplicate-group">
-                            <div class="duplicate-group-header">
-                                <div class="duplicate-group-title">
-                                    <span th:text="${group.key}">Category</span>
-                                    <span class="badge badge-warning" th:text="${group.value.size() + ' items'}">2 items</span>
-                                </div>
-                            </div>
+                <!-- Pending Reminders -->
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <p class="stat-value" th:text="${stats.pendingReminders}">0</p>
+                    <p class="stat-label">Pending Reminders</p>
+                </div>
 
-                            <div class="table-responsive">
-                                <table class="data-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Serial Number</th>
-                                            <th>Location</th>
-                                            <th>Purchase Date</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr th:each="possession : ${group.value}">
-                                            <td>
-                                                <strong th:text="${possession.name}">Item Name</strong>
-                                            </td>
-                                            <td>
-                                                <span th:text="${possession.serialNumber}">Serial Number</span>
-                                            </td>
-                                            <td>
-                                                <span th:text="${possession.location ?: '-'}">Location</span>
-                                            </td>
-                                            <td>
-                                                <span th:text="${possession.purchaseDate != null ? #temporals.format(possession.purchaseDate, 'dd-MM-yyyy') : '-'}">Purchase Date</span>
-                                            </td>
-                                            <td class="action-buttons">
-                                                <a th:href="@{/possessions/{id}/edit(id=${possession.id})}" class="btn-action btn-edit" title="Edit">
-                                                    <i class="fas fa-edit"></i>
-                                                </a>
-                                                <a th:href="@{/possessions/{id}/delete(id=${possession.id})}" 
-                                                   class="btn-action btn-delete"
-                                                   onclick="return confirm('Are you sure you want to delete this possession?')"
-                                                   title="Delete">
-                                                    <i class="fas fa-trash"></i>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                <!-- Duplicates -->
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-copy"></i>
+                    </div>
+                    <p class="stat-value" th:text="${stats.duplicateCount}">0</p>
+                    <p class="stat-label">Duplicate Groups</p>
+                </div>
+
+                <!-- Average Value -->
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <p class="stat-value">
+                        <span th:text="'$' + ${#numbers.formatDecimal(stats.averageValue, 1, 2)}">$0.00</span>
+                    </p>
+                    <p class="stat-label">Average Value</p>
+                </div>
+            </div>
+
+            <!-- Most Valuable Item -->
+            <div th:if="${stats.mostValuableItem.name}" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i>Most Valuable Item
+                    </h2>
+                </div>
+                <div class="section-body" style="padding: 2rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 600;">Item Name</p>
+                            <p style="font-size: 1.3rem; font-weight: 700; color: var(--dark);" th:text="${stats.mostValuableItem.name}">-</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 600;">Value</p>
+                            <p style="font-size: 1.3rem; font-weight: 700; color: var(--success);" th:text="'$' + ${#numbers.formatDecimal(stats.mostValuableItem.value, 1, 2)}">$0.00</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 600;">Category</p>
+                            <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary);" th:text="${stats.mostValuableItem.category ?: 'Uncategorized'}">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakdown Sections -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <!-- Category Breakdown -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-layer-group"></i>By Category
+                        </h2>
+                    </div>
+                    <div th:if="${stats.categoryBreakdown.isEmpty()}" class="empty-state">
+                        <i class="fas fa-inbox empty-state-icon"></i>
+                        <p class="empty-state-title">No Categories</p>
+                    </div>
+                    <div th:unless="${stats.categoryBreakdown.isEmpty()}" style="padding: 2rem;">
+                        <div th:each="entry : ${stats.categoryBreakdown}" style="display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--gray-200);">
+                            <span style="font-weight: 600; color: var(--gray-700);" th:text="${entry.key}">Category</span>
+                            <span style="background: rgba(99, 102, 241, 0.15); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-weight: 700;" th:text="${entry.value}">0</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Reminders Tab -->
-                <div class="tab-pane fade" id="reminders" role="tabpanel">
-                    <div class="content-header">
-                        <h2 class="content-title">Reminders</h2>
-                        <a href="/reminders/new" class="add-button">
-                            <i class="fas fa-plus"></i> Add New Reminder
+                <!-- Value Range Breakdown -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-bar"></i>By Value Range
+                        </h2>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <div th:each="entry : ${stats.valueBreakdown}" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--gray-200);">
+                            <span style="font-weight: 600; color: var(--gray-700);" th:text="${entry.key}">Range</span>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 100px; height: 8px; background: var(--gray-200); border-radius: 50px; overflow: hidden;">
+                                    <div style="height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);" th:style="'width: ' + ${(entry.value / stats.totalPossessions * 100)} + '%'"></div>
+                                </div>
+                                <span style="background: rgba(99, 102, 241, 0.15); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-weight: 700; min-width: 40px; text-align: center;" th:text="${entry.value}">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Items -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-history"></i>Recently Added Items
+                    </h2>
+                    <div class="section-action">
+                        <a href="/possessions/new" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i>Add New
                         </a>
                     </div>
+                </div>
+                <div th:if="${stats.recentPossessions.isEmpty()}" class="empty-state">
+                    <i class="fas fa-inbox empty-state-icon"></i>
+                    <p class="empty-state-title">No Items Yet</p>
+                    <p class="empty-state-description">Add your first item to see it here</p>
+                    <a href="/possessions/new" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>Add Your First Item
+                    </a>
+                </div>
+                <div th:unless="${stats.recentPossessions.isEmpty()}" class="section-body table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Value</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${stats.recentPossessions}">
+                                <td style="font-weight: 600;" th:text="${item.name}">Item</td>
+                                <td>
+                                    <span class="badge badge-info" th:if="${item.category}" th:text="${item.category}">Category</span>
+                                    <span style="color: var(--gray-400);" th:unless="${item.category}">-</span>
+                                </td>
+                                <td style="color: var(--success); font-weight: 700;" th:if="${item.value}" th:text="'$' + ${#numbers.formatDecimal(item.value, 1, 2)}">$0.00</td>
+                                <td th:unless="${item.value}" style="color: var(--gray-400);">-</td>
+                                <td th:text="${item.location ?: '-'}">Location</td>
+                                <td>
+                                    <a th:href="@{/possessions/{id}/edit(id=${item.id})}" class="btn btn-icon" style="color: var(--primary);" title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-                    <div class="search-container">
-                        <form action="/reminders/search" method="get" class="search-form">
-                            <input type="text" name="searchTerm" class="search-input" placeholder="Search reminders...">
-                            <button type="submit" class="search-button">
-                                <i class="fas fa-search"></i> Search
-                            </button>
-                        </form>
-                    </div>
-
-                    <div th:if="${reminders.empty}" class="empty-state">
-                        <i class="fas fa-bell-slash"></i>
-                        <h3>No Reminders Found</h3>
-                        <p>Create a new reminder to get started.</p>
-                        <a href="/reminders/new" class="add-button">
-                            <i class="fas fa-plus"></i> Add New Reminder
+            <!-- Upcoming Reminders -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-calendar-check"></i>Upcoming Reminders
+                    </h2>
+                    <div class="section-action">
+                        <a href="/reminders/new" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i>Add Reminder
                         </a>
                     </div>
-
-                    <div th:unless="${reminders.empty}" class="table-responsive">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Item</th>
-                                    <th>Title</th>
-                                    <th>Date</th>
-                                    <th>Description</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr th:each="reminder : ${reminders}">
-                                    <td>
-                                        <strong th:text="${reminder.possession.name}">Item Name</strong>
-                                    </td>
-                                    <td th:text="${reminder.title}">Reminder Title</td>
-                                    <td>
-                                        <span th:class="${'reminder-date ' + 
-                                            (reminder.completed ? 'completed' : 
-                                             (reminder.reminderDate.isBefore(#temporals.createNow()) ? 'overdue' : 
-                                              (reminder.reminderDate.isAfter(#temporals.createNow()) ? 'upcoming' : 'today')))}"
-                                              th:text="${#temporals.format(reminder.reminderDate, 'dd-MM-yyyy')}">
-                                            Reminder Date
-                                        </span>
-                                    </td>
-                                    <td th:text="${reminder.description ?: '-'}">Description</td>
-                                    <td>
-                                        <span th:if="${reminder.completed}" class="badge badge-success">Completed</span>
-                                        <span th:unless="${reminder.completed}" class="badge badge-warning">Pending</span>
-                                    </td>
-                                    <td class="action-buttons">
-                                        <a th:href="@{/reminders/{id}/edit(id=${reminder.id})}" class="btn-action btn-edit" title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a th:href="@{/reminders/{id}/toggle(id=${reminder.id})}" class="btn-action btn-success" title="Toggle Status">
-                                            <i class="fas fa-check"></i>
-                                        </a>
-                                        <a th:href="@{/reminders/{id}/delete(id=${reminder.id})}" 
-                                           class="btn-action btn-delete"
-                                           onclick="return confirm('Are you sure you want to delete this reminder?')"
-                                           title="Delete">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                </div>
+                <div th:if="${stats.upcomingReminders.isEmpty()}" class="empty-state">
+                    <i class="fas fa-check-circle empty-state-icon"></i>
+                    <p class="empty-state-title">No Upcoming Reminders</p>
+                    <p class="empty-state-description">You're all set! Create a new reminder when needed</p>
+                </div>
+                <div th:unless="${stats.upcomingReminders.isEmpty()}" class="section-body table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Title</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="reminder : ${stats.upcomingReminders}">
+                                <td style="font-weight: 600;" th:text="${reminder.possession.name}">Item</td>
+                                <td th:text="${reminder.title}">Reminder Title</td>
+                                <td th:text="${#temporals.format(reminder.reminderDate, 'dd MMM yyyy')}">Date</td>
+                                <td>
+                                    <span class="badge badge-warning" style="color: var(--warning);">Pending</span>
+                                </td>
+                                <td>
+                                    <a th:href="@{/reminders/{id}/edit(id=${reminder.id})}" class="btn btn-icon" style="color: var(--primary);" title="Edit">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -534,27 +494,11 @@
 
     <th:block layout:fragment="scripts">
         <script>
-            // Store the active tab in localStorage
+            // Dashboard initialization
             document.addEventListener('DOMContentLoaded', function() {
-                const activeTab = localStorage.getItem('activeTab');
-                if (activeTab) {
-                    const tab = document.querySelector(`#${activeTab}-tab`);
-                    if (tab) {
-                        const tabInstance = new bootstrap.Tab(tab);
-                        tabInstance.show();
-                    }
-                }
-
-                // Save the active tab when changed
-                const tabElements = document.querySelectorAll('button[data-bs-toggle="tab"]');
-                tabElements.forEach(tab => {
-                    tab.addEventListener('shown.bs.tab', function(e) {
-                        const id = e.target.id.replace('-tab', '');
-                        localStorage.setItem('activeTab', id);
-                    });
-                });
+                // Add any interactive features here
             });
         </script>
     </th:block>
 </body>
-</html> 
+</html>

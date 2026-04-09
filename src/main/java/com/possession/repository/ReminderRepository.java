@@ -9,5 +9,6 @@ public interface ReminderRepository extends JpaRepository<Reminder, Long> {
     List<Reminder> findByCompletedFalse();
     List<Reminder> findByCompletedTrue();
     List<Reminder> findByReminderDateBetween(LocalDateTime start, LocalDateTime end);
+    List<Reminder> findByReminderDateBetweenAndCompletedFalse(LocalDateTime start, LocalDateTime end);
     List<Reminder> findByPossessionId(Long possessionId);
 } 
